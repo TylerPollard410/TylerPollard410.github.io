@@ -48,7 +48,7 @@ color:
     tp-orange: "#FF7A1A"
     tp-orange-dark: "#D46824"
     tp-yellow: "#FFC857"
-    tp-yellow-dark: "#E1B258"
+    tp-yellow-dark: "#BD7F00"
     default: tp-cyan
     blue: tp-cyan
     indigo: "#6610f2"

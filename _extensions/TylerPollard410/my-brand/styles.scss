@@ -233,3 +233,112 @@ body.quarto-dark .app-identity {
     }
   }
 }
+
+/* Tables from R packages (gt, reactable) follow the page colours in both
+ * light and dark mode. Both packages hardcode light-mode colours (white
+ * background; gt also #333 text). Everything here is built from
+ * --bs-body-color / --bs-body-bg, which are correct in both modes;
+ * --bs-border-color and --bs-emphasis-color are not in Quarto's dark theme.
+ */
+$tbl-line: rgba(var(--bs-body-color-rgb), 0.18);
+$tbl-line-strong: rgba(var(--bs-body-color-rgb), 0.35);
+$tbl-stripe: rgba(var(--bs-body-color-rgb), 0.04);
+$tbl-hover: rgba(var(--bs-body-color-rgb), 0.08);
+
+/* gt: its colours use #table-id selectors, so these need !important */
+.gt_table,
+.gt_table th,
+.gt_table td,
+.gt_heading,
+.gt_title,
+.gt_subtitle,
+.gt_col_headings,
+.gt_col_heading,
+.gt_column_spanner_outer,
+.gt_spanner_row,
+.gt_stub,
+.gt_group_heading,
+.gt_empty_group_heading,
+.gt_row,
+.gt_summary_row,
+.gt_grand_summary_row,
+.gt_footnotes,
+.gt_sourcenotes {
+  background-color: transparent !important;
+  color: var(--bs-body-color) !important;
+}
+
+.gt_table {
+  border-top-color: $tbl-line-strong !important;
+  border-bottom-color: $tbl-line-strong !important;
+}
+
+.gt_col_headings,
+.gt_col_heading,
+.gt_table_body {
+  border-top-color: $tbl-line-strong !important;
+  border-bottom-color: $tbl-line-strong !important;
+}
+
+.gt_row,
+.gt_stub,
+.gt_group_heading {
+  border-top-color: $tbl-line !important;
+}
+
+/* gt hides some borders by painting them white; keep them hidden */
+.gt_heading,
+.gt_title,
+.gt_subtitle {
+  border-bottom-color: transparent !important;
+}
+
+.gt_table tbody tr:nth-of-type(odd) > * {
+  box-shadow: inset 0 0 0 9999px $tbl-stripe !important;
+}
+
+/* reactable: its stylesheet loads after the theme, so add the widget
+ * wrapper class to win on specificity */
+.reactable .Reactable {
+  background-color: transparent;
+  color: var(--bs-body-color);
+
+  .rt-table {
+    border-color: $tbl-line;
+  }
+
+  .rt-th {
+    border-bottom-color: $tbl-line-strong;
+    border-left-color: $tbl-line;
+  }
+
+  .rt-td {
+    border-top-color: $tbl-line;
+    border-left-color: $tbl-line;
+  }
+
+  .rt-tr-striped {
+    background-color: $tbl-stripe;
+  }
+
+  .rt-tr-highlight:hover {
+    background-color: $tbl-hover;
+  }
+
+  .rt-tr-striped-sticky,
+  .rt-tr-highlight-sticky:hover {
+    background-color: var(--bs-body-bg);
+  }
+
+  .rt-search,
+  .rt-page-jump,
+  .rt-page-size-select {
+    background-color: transparent;
+    color: var(--bs-body-color);
+    border-color: $tbl-line-strong;
+  }
+
+  .rt-page-button {
+    color: var(--bs-body-color);
+  }
+}

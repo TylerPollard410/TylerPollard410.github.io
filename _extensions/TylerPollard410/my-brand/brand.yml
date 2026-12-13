@@ -49,7 +49,7 @@ color:
     tp-orange: "#FF7A1A"
     tp-orange-dark: "#D46824" #"#A94E10"
     tp-yellow: "#FFC857"
-    tp-yellow-dark: "#CD9B02" #'#8A5A00'
+    tp-yellow-dark: "#E1B258" #'#8A5A00'
     default: tp-cyan
     blue: tp-cyan #"#0d6efd"
     indigo: "#6610f2"
